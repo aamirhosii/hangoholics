@@ -1,0 +1,4 @@
+# Supabase Edge Functions
+supabase/
+supabase-functions/
+**/supabase-functions/**

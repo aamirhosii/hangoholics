@@ -1,0 +1,41 @@
+/* Fix for iOS Safari 100vh issue */
+@supports (-webkit-touch-callout: none) {
+  .h-screen {
+    height: -webkit-fill-available;
+  }
+}
+
+/* Fix for floating buttons on mobile */
+.fixed {
+  position: fixed !important;
+}
+
+/* Ensure proper z-index stacking */
+.leaflet-container {
+  z-index: 1 !important;
+}
+
+.leaflet-control-container {
+  z-index: 2 !important;
+}
+
+/* Fix for iOS scrolling */
+.overflow-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix for button hover states on mobile */
+@media (hover: none) {
+  .hover\:bg-\[\#F5EFFA\]:hover {
+    background-color: white !important;
+  }
+
+  .hover\:shadow-xl:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  }
+}
+
+/* Fix for iOS border radius clipping */
+.rounded-full {
+  isolation: isolate;
+}

@@ -1,0 +1,98 @@
+/* Mobile-specific styles */
+@media (max-width: 1024px) {
+  /* Adjust top padding for header without duplicating */
+  body {
+    padding-top: 0;
+    margin: 0;
+    min-height: 100vh;
+    background-color: #3e3446 !important;
+  }
+
+  /* Properly handle fixed header without white gap */
+  .header-fixed-padding {
+    padding-top: 48px;
+  }
+
+  /* Ensure content doesn't get hidden under the fixed buttons */
+  main {
+    padding-bottom: 80px;
+    padding-top: 0 !important;
+  }
+
+  /* Fix for the header to hero connection */
+  header {
+    margin-bottom: -1px;
+  }
+
+  /* Ensure the hero section connects directly with the header */
+  .hero-bg {
+    margin-top: 0 !important;
+    padding-top: 0;
+    border-radius: 0 !important;
+  }
+
+  /* Only apply to elements that specifically need border suppression */
+  body,
+  html,
+  #__next,
+  main {
+    border-left: none !important;
+  }
+}
+
+/* Fix for dropdown positioning */
+.dropdown-menu {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* CLEANED UP: Only apply button fixes when specifically needed */
+@media (max-width: 768px) {
+  /* Only target buttons that explicitly have the mobile-suppress-border class */
+  .mobile-suppress-border {
+    border-left: none !important;
+  }
+
+  /* Fix for dashboard tabs on mobile */
+  [role="tablist"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  [role="tablist"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  [role="tab"] {
+    font-size: 0.75rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* Ensure proper spacing for dashboard content */
+  .header-fixed-padding {
+    padding-top: 60px !important;
+  }
+
+  .dashboard-content {
+    margin-top: 1rem;
+  }
+
+  /* Mobile hero wrapper fixes */
+  .mobile-hero-wrapper {
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+}
+
+/* Add no-scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

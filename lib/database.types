@@ -1,0 +1,393 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export interface Database {
+  public: {
+    Tables: {
+      plans: {
+        Row: {
+          id: string
+          title: string
+          time: string
+          location: string
+          user_id: string
+          user_name: string
+          created_at: string
+          category: string | null
+          description: string | null
+          max_participants: number | null
+          latitude: number | null
+          longitude: number | null
+          canceled_at: string | null
+          canceled_reason: string | null
+          cost: number | null
+          verify_status: boolean
+          hotness_score: number | null
+          daily_hotness_score: number | null
+          weekly_hotness_score: number | null
+          monthly_hotness_score: number | null
+          view_count: number | null
+          unique_view_count: number | null
+          last_calculated_at: string | null
+          suspicious_activity_detected: boolean | null
+        }
+        Insert: {
+          id?: string
+          title: string
+          time: string
+          location: string
+          user_id: string
+          user_name: string
+          created_at?: string
+          category?: string | null
+          description?: string | null
+          max_participants?: number | null
+          latitude?: number | null
+          longitude?: number | null
+          canceled_at?: string | null
+          canceled_reason?: string | null
+          cost?: number | null
+          verify_status?: boolean
+          hotness_score?: number | null
+          daily_hotness_score?: number | null
+          weekly_hotness_score?: number | null
+          monthly_hotness_score?: number | null
+          view_count?: number | null
+          unique_view_count?: number | null
+          last_calculated_at?: string | null
+          suspicious_activity_detected?: boolean | null
+        }
+        Update: {
+          id?: string
+          title?: string
+          time?: string
+          location?: string
+          user_id?: string
+          user_name?: string
+          created_at?: string
+          category?: string | null
+          description?: string | null
+          max_participants?: number | null
+          latitude?: number | null
+          longitude?: string | null
+          canceled_at?: string | null
+          canceled_reason?: string | null
+          cost?: number | null
+          verify_status?: boolean
+          hotness_score?: number | null
+          daily_hotness_score?: number | null
+          weekly_hotness_score?: number | null
+          monthly_hotness_score?: number | null
+          view_count?: number | null
+          unique_view_count?: number | null
+          last_calculated_at?: string | null
+          suspicious_activity_detected?: boolean | null
+        }
+      }
+      users: {
+        Row: {
+          id: string
+          name: string
+          email: string
+          password: string
+          created_at: string
+          username: string | null
+          latitude: number | null
+          longitude: number | null
+          profile_picture: string | null
+          is_admin: boolean | null
+          onboarding_completed: boolean | null
+          is_suspended: boolean | null
+        }
+        Insert: {
+          id: string
+          name: string
+          email: string
+          password: string
+          created_at?: string
+          username?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          profile_picture?: string | null
+          is_admin?: boolean | null
+          onboarding_completed?: boolean | null
+          is_suspended?: boolean | null
+        }
+        Update: {
+          id?: string
+          name?: string
+          email?: string
+          password?: string
+          created_at?: string
+          username?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          profile_picture?: string | null
+          is_admin?: boolean | null
+          onboarding_completed?: boolean | null
+          is_suspended?: boolean | null
+        }
+      }
+      messages: {
+        Row: {
+          id: string
+          conversation_id: string
+          sender_id: string
+          content: string
+          created_at: string
+          is_read: boolean | null
+        }
+        Insert: {
+          id?: string
+          conversation_id: string
+          sender_id: string
+          content: string
+          created_at?: string
+          is_read?: boolean | null
+        }
+        Update: {
+          id?: string
+          conversation_id?: string
+          sender_id?: string
+          content?: string
+          created_at?: string
+          is_read?: boolean | null
+        }
+      }
+      conversations: {
+        Row: {
+          id: string
+          created_at: string
+          updated_at: string
+          title: string | null
+        }
+        Insert: {
+          id?: string
+          created_at?: string
+          updated_at?: string
+          title?: string | null
+        }
+        Update: {
+          id?: string
+          created_at?: string
+          updated_at?: string
+          title?: string | null
+        }
+      }
+      conversation_participants: {
+        Row: {
+          conversation_id: string
+          user_id: string
+          joined_at: string
+          last_read_at: string | null
+        }
+        Insert: {
+          conversation_id: string
+          user_id: string
+          joined_at?: string
+          last_read_at?: string | null
+        }
+        Update: {
+          conversation_id?: string
+          user_id?: string
+          joined_at?: string
+          last_read_at?: string | null
+        }
+      }
+      event_requests: {
+        Row: {
+          id: string
+          plan_id: string
+          user_id: string
+          message: string | null
+          status: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          plan_id: string
+          user_id: string
+          message?: string | null
+          status?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          plan_id?: string
+          user_id?: string
+          message?: string | null
+          status?: string
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      event_participants: {
+        Row: {
+          id: string
+          plan_id: string
+          user_id: string
+          joined_at: string
+        }
+        Insert: {
+          id?: string
+          plan_id: string
+          user_id: string
+          joined_at?: string
+        }
+        Update: {
+          id?: string
+          plan_id?: string
+          user_id?: string
+          joined_at?: string
+        }
+      }
+      plan_analytics: {
+        Row: {
+          id: string
+          plan_id: string
+          user_id: string | null
+          visitor_ip: string | null
+          visit_type: string
+          created_at: string
+          session_id: string | null
+          is_creator_view: boolean | null
+          is_potential_spam: boolean | null
+        }
+        Insert: {
+          id?: string
+          plan_id: string
+          user_id: string | null
+          visitor_ip: string | null
+          visit_type: string
+          created_at?: string
+          session_id: string | null
+          is_creator_view?: boolean | null
+          is_potential_spam?: boolean | null
+        }
+        Update: {
+          id?: string
+          plan_id?: string
+          user_id?: string | null
+          visitor_ip?: string | null
+          visit_type?: string
+          created_at?: string
+          session_id?: string | null
+          is_creator_view?: boolean | null
+          is_potential_spam?: boolean | null
+        }
+      }
+      user_follows: {
+        Row: {
+          id: string
+          follower_id: string
+          following_id: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          follower_id: string
+          following_id: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          follower_id?: string
+          following_id?: string
+          created_at?: string
+        }
+      }
+      notifications: {
+        Row: {
+          id: string
+          user_id: string
+          type: string
+          content: string
+          related_user_id: string | null
+          related_plan_id: string | null
+          related_event_id: string | null
+          related_conversation_id: string | null
+          is_read: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          type: string
+          content: string
+          related_user_id?: string | null
+          related_plan_id?: string | null
+          related_event_id?: string | null
+          related_conversation_id?: string | null
+          is_read: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          type?: string
+          content?: string
+          related_user_id?: string | null
+          related_plan_id?: string | null
+          related_event_id?: string | null
+          related_conversation_id?: string | null
+          is_read?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+      }
+    }
+    Views: {
+      plan_analytics_summary: {
+        Row: {
+          plan_id: string | null
+          title: string | null
+          creator_id: string | null
+          plan_created_at: string | null
+          legitimate_views: number | null
+          creator_views: number | null
+          suspicious_views: number | null
+          unique_legitimate_viewers: number | null
+          hotness_score: number | null
+          suspicious_activity_detected: boolean | null
+        }
+      }
+    }
+    Functions: {
+      check_username_availability: {
+        Args: {
+          username: string
+        }
+        Returns: boolean
+      }
+      find_or_create_conversation: {
+        Args: {
+          user1_id: string
+          user2_id: string
+        }
+        Returns: string
+      }
+      is_user_in_conversation: {
+        Args: {
+          user_id_param: string
+          conversation_id_param: string
+        }
+        Returns: boolean
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}

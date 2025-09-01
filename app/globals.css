@@ -1,0 +1,809 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark purple for hero section */
+  --hero-bg: 273 15% 24%; /* #3e3446 */
+
+  /* White for content sections */
+  --content-bg: 0 0% 100%;
+
+  /* Text colors */
+  --hero-text: 0 0% 100%;
+  --content-text: 273 15% 24%;
+
+  /* Lavender accent for buttons */
+  --accent-lavender: 288 27% 78%; /* #CDB4DB */
+  --accent-lavender-hover: 288 27% 73%;
+
+  /* Purple accent for secondary elements */
+  --accent-purple: 273 15% 44%;
+
+  /* System colors */
+  --background: 0 0% 100%;
+  --foreground: 273 15% 24%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 273 15% 24%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 273 15% 24%;
+
+  --primary: 288 27% 78%; /* #CDB4DB */
+  --primary-foreground: 273 15% 24%;
+
+  --secondary: 273 15% 24%; /* #3e3446 */
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 273 10% 95%;
+  --muted-foreground: 273 10% 40%;
+
+  --accent: 273 15% 44%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 273 20% 90%;
+  --input: 273 20% 90%;
+  --ring: 288 27% 78%; /* #CDB4DB */
+
+  --radius: 0.5rem;
+
+  --font-sans: var(--font-outfit), var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-outfit);
+  --font-body: var(--font-inter);
+  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    @apply bg-background text-foreground;
+    width: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  /* Fix for the green line on mobile */
+  body::before,
+  body::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Additional fix for any potential pseudo-elements */
+  *::before,
+  *::after {
+    border-left-color: transparent !important;
+    background-color: transparent !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    @apply font-medium tracking-wide;
+  }
+
+  h1 {
+    letter-spacing: -0.025em;
+  }
+
+  p,
+  span,
+  div,
+  li,
+  a {
+    font-family: var(--font-body);
+  }
+}
+
+/* Custom utility classes */
+.hero-bg {
+  background-color: #3e3446;
+  color: hsl(var(--hero-text));
+}
+
+.content-bg {
+  background-color: hsl(var(--content-bg));
+  color: hsl(var(--content-text));
+}
+
+.btn-pink {
+  background-color: hsl(var(--primary));
+  color: white;
+}
+
+.btn-pink:hover {
+  background-color: hsl(var(--accent-lavender-hover));
+}
+
+.btn-outline-purple {
+  border: 1px solid hsl(var(--accent-purple) / 0.3);
+  color: hsl(var(--accent-purple));
+}
+
+.btn-outline-purple:hover {
+  background-color: hsl(var(--accent-purple) / 0.1);
+}
+
+.nav-link {
+  color: hsl(var(--hero-text) / 0.8);
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: hsl(var(--hero-text));
+}
+
+.nav-link-active {
+  color: hsl(var(--hero-text));
+  font-weight: 500;
+}
+
+.bg-hero-purple {
+  background-color: #3e3446;
+  color: white;
+}
+
+.text-hero-purple {
+  color: #3e3446;
+}
+
+.border-hero-purple {
+  border-color: #3e3446;
+}
+
+.hover-hero-purple:hover {
+  background-color: #3e3446;
+  color: white;
+}
+
+/* Safe area insets support for modern browsers */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Add responsive utilities for content density */
+@media (max-width: 640px) {
+  .mobile-reduced-padding {
+    padding: 0.75rem !important;
+  }
+
+  .mobile-stack {
+    flex-direction: column !important;
+  }
+
+  .mobile-full-width {
+    width: 100% !important;
+  }
+
+  .mobile-text-sm {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  /* Fix for the green line on mobile */
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  #__next,
+  main {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Add a utility class for elements that need border suppression */
+  .mobile-suppress-border {
+    border-left: none !important;
+  }
+
+  /* Additional fix for the green line */
+  body::before,
+  body::after,
+  #__next::before,
+  #__next::after,
+  main::before,
+  main::after {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  /* 3.1 Fix inconsistent border radius */
+  .mobile-no-radius {
+    border-radius: 0 !important;
+  }
+
+  /* 3.2 Fix excessive padding */
+  .mobile-padding-sm {
+    padding: 0.5rem !important;
+  }
+
+  .mobile-padding-md {
+    padding: 0.75rem !important;
+  }
+
+  .mobile-padding-lg {
+    padding: 1rem !important;
+  }
+
+  /* 3.3 Fix content overflow */
+  .mobile-text-truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mobile-text-wrap {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  /* 3.4 Improve touch targets */
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  button.mobile-touch-friendly,
+  a.mobile-touch-friendly {
+    padding: 0.625rem !important;
+    margin: 0.25rem !important;
+  }
+
+  /* 3.5 Improve navigation clarity */
+  .mobile-nav-spacing > * {
+    margin-right: 0.5rem !important;
+  }
+
+  .mobile-nav-compact {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Ensure touch targets are large enough */
+@media (max-width: 640px) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  button.touch-friendly,
+  a.touch-friendly {
+    padding: 0.625rem !important;
+  }
+
+  /* Improved button spacing */
+  .button-group > * {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Add these styles for the react-day-picker */
+.rdp {
+  --rdp-cell-size: 40px;
+  --rdp-accent-color: #e2e8f0;
+  --rdp-background-color: white;
+  margin: 0;
+}
+
+.rdp-months {
+  background-color: white;
+}
+
+.rdp-month {
+  padding: 8px;
+}
+
+.rdp-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 16px 0;
+  position: relative;
+}
+
+.rdp-caption_label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.rdp-head_cell {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px 0;
+  color: #6b7280;
+}
+
+.rdp-head_row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rdp-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.rdp-cell {
+  text-align: center;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.rdp-button {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  font-size: 14px;
+}
+
+.rdp-button:hover:not([disabled]):not(.rdp-day_selected) {
+  background-color: #f3f4f6;
+}
+
+.rdp-day_selected,
+.rdp-day_selected:focus-visible,
+.rdp-day_selected:hover {
+  background-color: #8b5cf6;
+  color: white;
+}
+
+.rdp-day_today {
+  font-weight: 500;
+}
+
+.rdp-nav_button {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #6b7280;
+}
+
+.rdp-nav_button:hover {
+  background-color: #f3f4f6;
+}
+
+/* Image handling */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 3.6 Improved image scaling */
+.responsive-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+.responsive-image-contain {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.aspect-ratio-box {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+}
+
+.aspect-ratio-1-1 {
+  padding-top: 100%;
+}
+
+.aspect-ratio-4-3 {
+  padding-top: 75%;
+}
+
+.aspect-ratio-16-9 {
+  padding-top: 56.25%;
+}
+
+.aspect-ratio-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fallback for images */
+.image-fallback {
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+/* Fix for mobile viewport */
+@media (max-width: 640px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  #__next,
+  main {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Add a utility class for elements that need border suppression */
+  .mobile-suppress-border {
+    border-left: none !important;
+  }
+
+  /* Additional fix for the green line */
+  body::before,
+  body::after,
+  #__next::before,
+  #__next::after,
+  main::before,
+  main::after {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    background: none !important;
+  }
+
+  /* Responsive text sizing */
+  h1 {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+  }
+
+  h3 {
+    font-size: 1.25rem !important;
+    line-height: 1.4 !important;
+  }
+
+  p {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .text-xs-mobile {
+    font-size: 0.75rem !important;
+  }
+
+  .text-sm-mobile {
+    font-size: 0.875rem !important;
+  }
+
+  .text-base-mobile {
+    font-size: 1rem !important;
+  }
+
+  .text-lg-mobile {
+    font-size: 1.125rem !important;
+  }
+
+  .text-xl-mobile {
+    font-size: 1.25rem !important;
+  }
+}
+
+/* Add bottom padding for screens with bottom navigation */
+.pb-safe {
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Fix for mobile viewport height issues */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Ensure content doesn't get hidden behind the bottom navigation */
+@media (max-width: 1024px) {
+  .main-content {
+    padding-bottom: 5rem;
+  }
+}
+
+/* Mobile landscape orientation improvements */
+@media (max-width: 896px) and (orientation: landscape) {
+  .hero-bg {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .hero-section-container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  h1.text-4xl {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  p.text-lg {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .grid-cols-1.md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Improve touch targets in landscape */
+  button,
+  a {
+    min-height: 36px;
+  }
+
+  /* Adjust image height in landscape */
+  .landscape-image-adjust {
+    height: 200px !important;
+  }
+}
+
+/* Mobile-specific navigation improvements */
+@media (max-width: 640px) {
+  .mobile-nav {
+    padding: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-nav-button {
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-menu-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 80%;
+    background-color: white;
+    z-index: 51;
+    overflow-y: auto;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Improved scrolling experience */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Improved card styling */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Better tap highlight */
+* {
+  -webkit-tap-highlight-color: rgba(203, 213, 225, 0.3);
+}
+
+/* Improved button feedback */
+.btn-feedback {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-feedback::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.btn-feedback:active::after {
+  opacity: 1;
+  transform: scale(20, 20) translate(-50%, -50%);
+  transition: transform 0.5s, opacity 1s;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  /* Fix for the left border issue on mobile */
+  html,
+  body,
+  #__next,
+  main {
+    /* Remove any global border-left that might be causing issues */
+    border-left: none !important;
+  }
+
+  /* Add a utility class for elements that need border suppression */
+  .mobile-suppress-border {
+    border-left: none !important;
+  }
+
+  /* Ensure content containers have proper padding and don't overflow */
+  .container,
+  .content-container,
+  main > div {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+  }
+
+  /* Fix for any potential shadow or transform effects bleeding */
+  .card,
+  .shadow-container {
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+  /* Improve touch targets */
+  button,
+  a,
+  input[type="button"],
+  input[type="submit"] {
+    min-height: 44px;
+  }
+
+  /* Adjust font sizes */
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  h3 {
+    font-size: 1.25rem !important;
+  }
+
+  /* Improve spacing */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Fix for bottom navigation */
+  .pb-safe {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Improve card layouts */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Improve form elements */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+}
+
+.card-container {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.card-mobile-friendly {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.card {
+  border: 1px solid #e4e4e7;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}

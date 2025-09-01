@@ -1,0 +1,25 @@
+/* Fix for image loading issues */
+.responsive-image {
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+/* Fix for Next.js Image component in Safari */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  img[loading="lazy"] {
+    clip-path: inset(0.6px);
+  }
+}
+
+/* Ensure images don't overflow their containers */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fix for image border radius on mobile */
+@media (max-width: 768px) {
+  .mobile-no-radius {
+    border-radius: 0 !important;
+  }
+}

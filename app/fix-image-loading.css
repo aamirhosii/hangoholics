@@ -1,0 +1,28 @@
+/* Fix for image loading issues */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ensure Next.js images are displayed properly */
+span[style*="box-sizing: border-box; display: block; overflow: hidden;"] {
+  display: block !important;
+  overflow: hidden !important;
+}
+
+span[style*="box-sizing: border-box; display: block; overflow: hidden;"] img {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Fix for image placeholders */
+.image-container {
+  position: relative;
+  background-color: #f3f4f6;
+}
+
+/* Ensure images in Next.js Image component are visible */
+.__next-image-wrapper img {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
